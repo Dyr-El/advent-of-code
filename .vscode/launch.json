@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug puzzle",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoc.runner",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["${input:year}", "${input:day}", "--part", "${input:part}"]
+    }
+  ],
+  "inputs": [
+    {"id": "year", "type": "promptString", "description": "Puzzle year", "default": "2026"},
+    {"id": "day", "type": "promptString", "description": "Puzzle day", "default": "1"},
+    {
+      "id": "part",
+      "type": "pickString",
+      "description": "Puzzle part",
+      "options": ["both", "1", "2"],
+      "default": "both"
+    }
+  ]
+}
