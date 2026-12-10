@@ -113,9 +113,16 @@ def find_shortest_broadcast(board, starts, ends):
 
     import heapq
 
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    precomputed_moves = {}
+    for pos in board:
+        for direction in directions:
+            dx, dy = direction
+            neighbor = (pos[0] + dx, pos[1] + dy)
+            precomputed_moves[(pos, direction)] = neighbor if neighbor in board else pos
     distances = precompute_distances(board, ends)
     key = tuple(starts)
-    value = calculate_robot_distances(board, starts, distances)
+    value = minimum_robot_distance(board, starts, distances) + 0
     if value == float("inf"):
         return float("inf")  # If any robot cannot reach a haven
     queue = [(value, key, 0)]
@@ -131,13 +138,11 @@ def find_shortest_broadcast(board, starts, ends):
             continue
         if dist >= limit:
             continue  # Skip if the current distance exceeds the limit
-        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-            next_state = tuple((robot[0] + dx, robot[1] + dy) for robot in current)
+        for direction in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             next_state = tuple(
-                newpos if newpos in board else oldpos
-                for newpos, oldpos in zip(next_state, current)
+                precomputed_moves[(robot, direction)] for robot in current
             )
-            value = calculate_robot_distances(board, next_state, distances)
+            value = calculate_robot_distances(board, next_state, distances) + dist + 1
             if value == float("inf"):
                 continue  # If any robot cannot reach a haven
             if next_state not in visited or dist + 1 < visited[next_state]:
