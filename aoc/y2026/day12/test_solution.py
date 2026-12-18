@@ -67,7 +67,7 @@ Room "2":
 ..#..
 ##..#
 ##.##""",
-            19472200,
+            "19472200",
         ),
     ],
 )
@@ -77,6 +77,7 @@ def test_part1(raw, expected):
     assert part1(raw) == expected
 
 
+@pytest.mark.skip(reason="No part 2 for last day's puzzle")
 @pytest.mark.parametrize(
     ("raw,expected"),
     [
