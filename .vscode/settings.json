@@ -3,6 +3,7 @@
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
   "ruff.lint.enable": true,
+  "elixirLS.projectDir": "elixir",
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true,
